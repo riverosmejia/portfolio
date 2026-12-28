@@ -420,6 +420,35 @@ function recoger() {
   encendedor.setAttribute("display", "none"); snorkel.setAttribute("display", "none");
 }
 
+// provoca para que usen el buscador; después de la primera búsqueda no insiste más
+const provocar = [
+  "Ve al buscador… no te vas a arrepentir 😈",
+  "Psst… ¿ya probaste el buscador? >:) 🔎",
+  "Te reto a buscar algo 😏",
+  "Yo no tocaría ese buscador… o sí 😈🔥",
+  "¿Te da miedo buscar? 👿 jejeje"
+];
+let turno = 0, cebo, borrar;
+const yaBusco = () => { try { return localStorage.getItem("busco"); } catch { return null; } };
+function insistir() {
+  if (document.hidden || !tarima.hidden || me.classList.contains("mad") || mini.classList.contains("mad")) return;
+  const frase = provocar[turno++ % provocar.length], abajo = mini.classList.contains("on");
+  if (abajo) { grr.textContent = frase; grr.hidden = false; } else bubble.textContent = frase;
+  borrar = setTimeout(() => {
+    if (grr.textContent === frase) grr.hidden = true;
+    if (bubble.textContent === frase) bubble.textContent = "¡Bienvenido!";
+  }, 4500);
+}
+function callar() {
+  clearInterval(cebo); clearTimeout(borrar);
+  if (provocar.includes(grr.textContent)) grr.hidden = true;
+  if (provocar.includes(bubble.textContent)) bubble.textContent = "¡Bienvenido!";
+  try { localStorage.setItem("busco", "1"); } catch {}
+}
+if (!yaBusco()) { setTimeout(() => { if (!yaBusco()) insistir(); }, 4000); cebo = setInterval(insistir, 11000); }
+buscar.addEventListener("submit", () => { if (q.value.trim() || tarima.hidden === false) callar(); }, true);
+sug.querySelectorAll("button").forEach(b => b.addEventListener("click", callar));
+
 const limpio = x => x.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
 // sugerencias: se ven mientras el foco está en el buscador (clic o Tab)
 sug.querySelectorAll("button").forEach(b => {
