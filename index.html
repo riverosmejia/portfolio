@@ -277,24 +277,14 @@ mini.onclick = () => {
 /* modo noviembre: lluvia, agua y snorkel */
 .concierto.lluvia #oscuro{background:#1d3350;opacity:.45}
 #gotas,#agua{position:fixed;left:0;right:0;bottom:0;pointer-events:none;visibility:hidden}
-#gotas{top:0;z-index:17;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='120'%3E%3Cpath d='M20 8l-7 24M62 46l-7 24M34 84l-7 24' stroke='%235b8fc4' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
-#agua{height:82vh;z-index:18;background:rgba(72,148,205,.45);translate:0 calc(100% + 20px)}
-#agua::before{content:"";position:absolute;left:0;right:0;top:-17px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='18'%3E%3Cpath d='M0 9Q20-3 40 9T80 9V18H0Z' fill='%234894cd' fill-opacity='.45'/%3E%3C/svg%3E")}
-.lluvia #gotas{visibility:visible;animation:llover .5s linear infinite}@keyframes llover{to{background-position:-35px 120px}}
-.lluvia #agua{visibility:visible;translate:0 0;transition:translate 24s linear}
-.lluvia #agua::before{animation:ola 2s linear infinite}@keyframes ola{to{background-position:80px 0}}
-/* brazos recortados del dibujo: uno saca el snorkel de atrás, el otro lanza el encendedor */
-.brazo-i{transform-origin:225px 880px}.brazo-d{transform-origin:545px 865px}
-.saca .brazo-i{animation:sacar 1.8s ease-in-out}
-@keyframes sacar{35%{transform:rotate(42deg)}43%{transform:rotate(34deg)}50%{transform:rotate(44deg)}74%{transform:rotate(-14deg)}88%{transform:rotate(4deg)}}
-.saca #snorkel{animation:salir 1.8s ease-in-out}
-@keyframes salir{0%,52%{opacity:0;translate:150px 40px;scale:.6}53%{opacity:1}74%{translate:-55px 10px;scale:1}100%{translate:0 0}}
-#snorkel{transform-origin:200px 700px}
-.lanza .brazo-d{animation:brazada .8s ease-in-out}
-@keyframes brazada{30%{transform:rotate(-13deg)}55%{transform:rotate(17deg)}75%{transform:rotate(12deg)}}
-.lanza .tiro{animation:volar 1.1s linear forwards}
-@keyframes volar{0%{transform:none}17%{transform:translate(-65px,-10px) rotate(-30deg)}30%{transform:translate(75px,30px) rotate(20deg)}
-  60%{transform:translate(330px,-190px) rotate(400deg)}100%{transform:translate(720px,330px) rotate(900deg);opacity:0}}
+#gotas{top:0;z-index:17;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27260%27%20height%3D%27250%27%20stroke%3D%27%2317120F%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cg%20transform%3D%27translate%2836%2016%29%20rotate%2828%29%20scale%281%29%27%3E%3Cpath%20d%3D%27M0%200C3%209%2011%2015%2010%2023C9%2034-9%2034-10%2023C-11%2015-2%209%200%200Z%27%20fill%3D%27%238FC3E8%27%20stroke-width%3D%273.0%27/%3E%3Cpath%20d%3D%27M-5%2022q0%206%205%207%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.5%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28196%2074%29%20rotate%2828%29%20scale%280.7%29%27%3E%3Cpath%20d%3D%27M0%200C3%209%2011%2015%2010%2023C9%2034-9%2034-10%2023C-11%2015-2%209%200%200Z%27%20fill%3D%27%238FC3E8%27%20stroke-width%3D%274.3%27/%3E%3Cpath%20d%3D%27M-5%2022q0%206%205%207%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.5%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2892%20138%29%20rotate%2828%29%20scale%280.85%29%27%3E%3Cpath%20d%3D%27M0%200C3%209%2011%2015%2010%2023C9%2034-9%2034-10%2023C-11%2015-2%209%200%200Z%27%20fill%3D%27%238FC3E8%27%20stroke-width%3D%273.5%27/%3E%3Cpath%20d%3D%27M-5%2022q0%206%205%207%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.5%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28228%20196%29%20rotate%2828%29%20scale%281.05%29%27%3E%3Cpath%20d%3D%27M0%200C3%209%2011%2015%2010%2023C9%2034-9%2034-10%2023C-11%2015-2%209%200%200Z%27%20fill%3D%27%238FC3E8%27%20stroke-width%3D%272.9%27/%3E%3Cpath%20d%3D%27M-5%2022q0%206%205%207%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.5%27/%3E%3C/g%3E%3C/svg%3E")}
+#agua{height:82vh;z-index:18;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27260%27%20height%3D%27190%27%20stroke%3D%27%2317120F%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cg%20fill%3D%27none%27%20stroke-width%3D%273%27%3E%3Cpath%20d%3D%27M24%2040q12-9%2024%200t24%200%27/%3E%3Cpath%20d%3D%27M150%20128q12-9%2024%200t24%200%27/%3E%3Ccircle%20cx%3D%27196%27%20cy%3D%2744%27%20r%3D%279%27/%3E%3Ccircle%20cx%3D%27214%27%20cy%3D%2722%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%27142%27%20r%3D%277%27/%3E%3C/g%3E%3C/svg%3E") rgba(143,195,232,.62);translate:0 calc(100% + 40px)}
+#agua::before{content:"";position:absolute;left:0;right:0;top:-34px;height:34px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%2734%27%20stroke%3D%27%2317120F%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M-6%2022C14%204%2040%206%2056%2021C66%2010%2092%209%20112%2023C132%201%20176%205%20190%2022C204%2012%20226%2011%20246%2022V40H-6Z%27%20fill%3D%27%238FC3E8%27%20fill-opacity%3D%27.62%27%20stroke%3D%27none%27/%3E%3Cpath%20d%3D%27M-6%2022C14%204%2040%206%2056%2021C66%2010%2092%209%20112%2023C132%201%20176%205%20190%2022C204%2012%20226%2011%20246%2022%27%20fill%3D%27none%27%20stroke-width%3D%274.5%27/%3E%3Cpath%20d%3D%27M20%2026q14-7%2026%200M132%2027q18-9%2034%200%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%273%27/%3E%3C/svg%3E")}
+.lluvia #gotas{visibility:visible;animation:llover 3.2s linear infinite}@keyframes llover{to{background-position:-520px 1000px}}
+.lluvia #agua{visibility:visible;translate:0 0;transition:translate 24s linear;animation:tinta .45s steps(1) infinite}
+.lluvia #agua::before{animation:ola 3s linear infinite,tinta-ola .45s steps(1) infinite}@keyframes ola{to{background-position:240px 0}}
+@keyframes tinta{50%{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27260%27%20height%3D%27190%27%20stroke%3D%27%2317120F%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cg%20fill%3D%27none%27%20stroke-width%3D%273%27%3E%3Cpath%20d%3D%27M24%2043q12-9%2024%200t24%200%27/%3E%3Cpath%20d%3D%27M150%20125q12-9%2024%200t24%200%27/%3E%3Ccircle%20cx%3D%27199%27%20cy%3D%2744%27%20r%3D%279%27/%3E%3Ccircle%20cx%3D%27214%27%20cy%3D%2725%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%2763%27%20cy%3D%27142%27%20r%3D%277%27/%3E%3C/g%3E%3C/svg%3E")}}
+@keyframes tinta-ola{50%{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%2734%27%20stroke%3D%27%2317120F%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M-6%2022C14%207%2040%203%2056%2021C66%2013%2092%206%20112%2023C132%20-2%20176%208%20190%2022C204%2015%20226%208%20246%2022V40H-6Z%27%20fill%3D%27%238FC3E8%27%20fill-opacity%3D%27.62%27%20stroke%3D%27none%27/%3E%3Cpath%20d%3D%27M-6%2022C14%207%2040%203%2056%2021C66%2013%2092%206%20112%2023C132%20-2%20176%208%20190%2022C204%2015%20226%208%20246%2022%27%20fill%3D%27none%27%20stroke-width%3D%274.5%27/%3E%3Cpath%20d%3D%27M20%2029q14-7%2026%200M132%2024q18-9%2034%200%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%273%27/%3E%3C/svg%3E")}}
 .burbuja{animation:burbujear 1.6s ease-in infinite}.burbuja:nth-of-type(2){animation-delay:.5s}.burbuja:nth-of-type(3){animation-delay:1s}
 @keyframes burbujear{from{translate:0 0;opacity:1}to{translate:18px -90px;opacity:0}}
 </style>
@@ -304,16 +294,17 @@ mini.onclick = () => {
 // buscador y modo concierto
 // videos oficiales en el reproductor de YouTube. Solo cargan desde un dominio real, no desde un archivo local
 const SHOWS = {
-  chayanne: { id: "uMrN1W4ryoE", query: "&start=80&end=125", titulo: "Dejaría Todo, de Chayanne", grito: "🎶 ¡Chayanne! 🎶" },
-  noviembre: { id: "8SbUC-UaAxE", query: "&start=248", titulo: "November Rain, de Guns N' Roses", grito: "🌧️ ¡Noviembre! 🌧️" }
+  chayanne: { id: "uMrN1W4ryoE", query: "&start=80&end=125", inicio: 80, titulo: "Dejaría Todo, de Chayanne", grito: "🎶 ¡Chayanne! 🎶" },
+  noviembre: { id: "8SbUC-UaAxE", query: "&start=248", inicio: 248, titulo: "November Rain, de Guns N' Roses", grito: "🌧️ ¡Noviembre! 🌧️" }
 };
-let actual;
+let actual, estadoVideo, saltos, ultimoSalto;
 let show = [];
 const luego = (ms, f) => show.push(setTimeout(f, ms));
 
 function concierto(nombre) {
   if (!tarima.hidden) return;
   actual = SHOWS[nombre];
+  estadoVideo = -1; saltos = ultimoSalto = 0;
   recoger();
   clearTimeout(t); me.classList.remove("yell", "mad");
   // se crea dentro del Enter para que el navegador deje sonar
@@ -321,7 +312,8 @@ function concierto(nombre) {
   v.src = `https://www.youtube.com/embed/${actual.id}?autoplay=1&playsinline=1&enablejsapi=1${actual.query}`;
   v.title = "Video oficial de " + actual.titulo;
   v.allow = "autoplay; encrypted-media"; v.referrerPolicy = "strict-origin-when-cross-origin";
-  v.onload = () => v.contentWindow.postMessage('{"event":"listening","id":1}', "*"); // para saber cuándo termina
+  // pide avisos del reproductor; se repite porque al cargar puede no estar listo todavía
+  v.onload = () => [0, 800, 2000, 4000].forEach(ms => luego(ms, () => v.contentWindow?.postMessage('{"event":"listening","id":1}', "*")));
   video.replaceChildren(v);
   tarima.hidden = false;
   scrollTo(0, 0);
@@ -356,7 +348,13 @@ function terminar() {
 fin.onclick = terminar;
 addEventListener("message", e => {
   if (e.origin !== "https://www.youtube.com" || tarima.hidden) return;
-  const estado = JSON.parse(e.data).info?.playerState;
+  const info = JSON.parse(e.data).info, estado = info?.playerState;
+  if (estado !== undefined) estadoVideo = estado;
+  // algunos navegadores (Zen, Firefox) ignoran start= y arrancan en 0: se salta a mano
+  if (estadoVideo === 1 && info?.currentTime < actual.inicio - 3 && saltos < 3 && Date.now() - ultimoSalto > 1500) {
+    saltos++; ultimoSalto = Date.now();
+    video.firstChild.contentWindow.postMessage(JSON.stringify({ event: "command", func: "seekTo", args: [actual.inicio, true] }), "*");
+  }
   if (estado === 1) { sonando = true; if (listo) llegar(); }
   if (estado === 0) terminar();
 });
