@@ -42,7 +42,7 @@ nav div{display:flex;gap:20px;flex-wrap:wrap}
 .hint{text-align:center;font-family:var(--hand);color:var(--hair)}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.me{order:-1;max-width:320px;margin-top:30px}}
 </style>
-<nav><a href="#inicio" style="font-size:27px">Miguel Riveros ✎</a><div><a href="#sobre">Sobre mí</a><a href="#proyectos">Proyectos</a><a href="#camino">Camino</a><a href="#contacto">Contacto</a></div></nav>
+<nav><a href="#inicio" style="font-size:27px">Miguel Riveros ✎</a><div><a href="#sobre">Sobre mí</a><a href="#proyectos">Proyectos</a><a href="#camino">Camino</a><a href="#contacto">Contacto</a></div><form id="buscar" role="search"><input id="q" type="search" placeholder="Buscar… 🔎" aria-label="Buscar en el portafolio" autocomplete="off" enterkeyhint="search"></form></nav>
 <section class="hero" id="inicio">
   <div>
     <h1>¡Hola! Soy<br>Miguel Ángel<br>Riveros<svg class="u" viewBox="0 0 300 14" preserveAspectRatio="none" style="filter:url(#boil)"><path d="M3 9 Q60 1 120 8 T240 7 T297 5"/></svg></h1>
@@ -241,6 +241,115 @@ mini.onclick = () => {
   face.querySelectorAll(".pupil").forEach((c, i) => aim(c, i ? -9 : 9, 4));
   navigator.vibrate?.(80);
   clearTimeout(calm); calm = setTimeout(() => { mini.classList.remove("mad"); grr.hidden = true; }, 1800);
+};
+</script>
+<style>
+#q{font:19px var(--hand);width:170px;padding:4px 14px;color:var(--ink);background:var(--shirt);border:3px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
+#q:focus-visible{outline:3px dashed var(--tongue);outline-offset:3px}
+#oscuro{position:fixed;inset:0;z-index:10;background:#120b1e;opacity:0;pointer-events:none;transition:opacity .8s}
+.concierto #oscuro{opacity:.72}
+/* carrera de caricatura: toma impulso, sale disparado y vuelve frenando */
+.me.sale,.me.entra{transform-origin:50% 100%}
+.me.sale{animation:sale .6s linear forwards}
+.me.entra{animation:entra .65s linear}
+@keyframes sale{
+  0%{translate:0 0;transform:none}
+  35%{translate:45px 0;transform:skewX(-12deg) scale(1.08,.9);animation-timing-function:cubic-bezier(.7,0,1,.6)}
+  55%{translate:-60px 0;transform:skewX(22deg) scale(1.3,.85)}
+  100%{translate:-130vw 0;transform:skewX(28deg) scale(1.5,.75)}}
+@keyframes entra{
+  0%{translate:-130vw 0;transform:skewX(-28deg) scale(1.5,.75);animation-timing-function:cubic-bezier(0,.5,.4,1)}
+  45%{translate:55px 0;transform:skewX(18deg) scale(.82,1.12)}
+  65%{translate:-22px 0;transform:skewX(-9deg) scale(1.08,.94)}
+  82%{translate:8px 0;transform:skewX(4deg) scale(.97,1.03)}
+  100%{translate:0 0;transform:none}}
+#polvo{position:absolute;left:0;bottom:6%;width:100%;pointer-events:none;overflow:visible;opacity:0;z-index:14;fill:#fff;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#polvo.puf{animation:puf .7s ease-out}
+@keyframes puf{0%{opacity:0;scale:.5}20%{opacity:1;scale:1}100%{opacity:0;scale:1.25;translate:40px -12px}}
+.concierto .me{z-index:15}.concierto .hint{visibility:hidden}
+.concierto .me .jump{animation:mecer 2.4s ease-in-out infinite alternate}@keyframes mecer{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.concierto .spark{display:none}
+.llama{animation:llama .25s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}@keyframes llama{to{transform:scale(.88,1.14) rotate(5deg)}}
+#tarima{position:fixed;left:16px;bottom:16px;z-index:30;width:min(356px,calc(100vw - 32px));padding:10px;text-align:center}
+#tarima iframe{display:block;width:100%;height:200px;border:0}
+#tarima button{font:20px var(--hand);margin-top:8px;padding:2px 18px;cursor:pointer;color:var(--ink)}
+.concierto #mini{visibility:hidden}
+</style>
+<div id="oscuro"></div>
+<div id="tarima" class="sketch" hidden><div id="video"></div><button id="fin" type="button" class="sketch">Terminar concierto</button></div>
+<script>
+// buscador y modo concierto
+// video oficial (chayanneVEVO) en el reproductor de YouTube. Solo carga desde un dominio real, no desde un archivo local
+const VIDEO = "uMrN1W4ryoE", INICIO = 80, FIN = 125; // segundos: empieza en 1:20
+let show = [];
+const luego = (ms, f) => show.push(setTimeout(f, ms));
+
+function concierto() {
+  if (!tarima.hidden) return;
+  clearTimeout(t); me.classList.remove("yell", "mad");
+  // se crea dentro del Enter para que el navegador deje sonar
+  const v = document.createElement("iframe");
+  v.src = `https://www.youtube.com/embed/${VIDEO}?autoplay=1&playsinline=1&enablejsapi=1&start=${INICIO}&end=${FIN}`;
+  v.title = "Video oficial de Dejaría Todo, de Chayanne";
+  v.allow = "autoplay; encrypted-media"; v.referrerPolicy = "strict-origin-when-cross-origin";
+  v.onload = () => v.contentWindow.postMessage('{"event":"listening","id":1}', "*"); // para saber cuándo termina
+  video.replaceChildren(v);
+  tarima.hidden = false;
+  scrollTo(0, 0);
+  bubble.textContent = "¡Espérame, ya vuelvo!";
+  luego(400, () => { me.classList.add("sale"); bubble.hidden = true; });
+  luego(620, humo);
+  listo = sonando = volvio = false;
+  luego(1700, () => { listo = true; if (sonando) llegar(); });
+  luego(12000, llegar); // si el navegador pide un toque, vuelve igual
+}
+let listo, sonando, volvio;
+function llegar() {
+  if (volvio) return; volvio = true;
+  document.documentElement.classList.add("concierto"); encendedor.removeAttribute("display");
+  me.classList.replace("sale", "entra"); humo();
+  luego(650, () => { me.classList.remove("entra"); bubble.hidden = false; bubble.textContent = "🎶 ¡Chayanne! 🎶"; });
+}
+function terminar() {
+  show.forEach(clearTimeout); show = [];
+  video.replaceChildren(); tarima.hidden = true;
+  document.documentElement.classList.remove("concierto"); me.classList.remove("sale", "entra"); bubble.hidden = false;
+  encendedor.setAttribute("display", "none"); bubble.textContent = "¡Bienvenido!";
+}
+fin.onclick = terminar;
+addEventListener("message", e => {
+  if (e.origin !== "https://www.youtube.com" || tarima.hidden) return;
+  const estado = JSON.parse(e.data).info?.playerState;
+  if (estado === 1) { sonando = true; if (listo) llegar(); }
+  if (estado === 0) terminar();
+});
+
+// durante el concierto el muñeco no se enoja
+const tocar = poke.onclick;
+poke.onclick = () => { if (tarima.hidden) tocar(); };
+
+svg.querySelector(".body").insertAdjacentHTML("beforeend", `<g id="encendedor" display="none" transform="translate(628 560)" stroke="#17120F" stroke-width="7" stroke-linejoin="round">
+  <circle cy="-78" r="62" fill="#FFC94A" stroke="none" opacity=".28"/>
+  <path class="llama" d="M0-42C-30-58-20-84 2-122C6-96 34-78 20-54Q13-42 0-42Z" fill="#FFB02E"/>
+  <rect x="-20" y="-24" width="40" height="78" rx="7" fill="#D9605C"/><rect x="-20" y="-42" width="40" height="20" rx="4" fill="#D9D6D2"/>
+  <path d="M-34 20q34-14 62 6M-32 42q30-10 56 6" fill="none" stroke-linecap="round"/></g>`);
+
+// nube de polvo y líneas de velocidad
+me.insertAdjacentHTML("beforeend", `<svg id="polvo" viewBox="0 0 300 90" aria-hidden="true">
+  <path d="M70 76q-30 4-28-18t28-16q2-26 32-22t26 24q26-8 30 14t-22 22q-8 14-32 6-18 10-34-10z"/>
+  <path fill="none" d="M172 26h74M186 46h104M170 66h60"/></svg>`);
+function humo() { polvo.classList.remove("puf"); void polvo.getBoundingClientRect(); polvo.classList.add("puf"); }
+
+const limpio = x => x.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
+buscar.onsubmit = e => {
+  e.preventDefault();
+  const busca = limpio(q.value); if (!busca) return;
+  q.value = ""; q.blur();
+  if (busca.includes("chayanne")) return concierto();
+  terminar();
+  const hit = [...document.querySelectorAll(".card, .path li, .st, .note, #contacto")].find(el => limpio(el.textContent).includes(busca));
+  if (hit) return hit.scrollIntoView({ block: "center" });
+  inicio.scrollIntoView(); bubble.textContent = "No encontré eso 🤔";
 };
 </script>
 </body>
